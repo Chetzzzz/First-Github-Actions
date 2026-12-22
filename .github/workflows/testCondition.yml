@@ -1,0 +1,20 @@
+name: testCondition
+
+on: workflow_dispatch
+jobs:
+  First-Job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hello
+        run: echo "Hello This First Workflow in Github Actions"
+      - name: Bye
+        run: echo "Bye-Bye Github Actions"
+      - name: fail
+        run: exit 1
+
+
+
+
+
+
+
