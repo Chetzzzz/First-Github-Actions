@@ -25,7 +25,7 @@ jobs:
       - name: validate js code
         run: node --check script.js
 
-  Validate code:
+  Validate_code:
 
     needs: [Validate_Html, Validate_js]
     runs-on: Ubuntu-latest
