@@ -5,7 +5,7 @@ on: workflow_dispatch
 jobs:
 
   Validate_Html:
-    runs-on: Ubuntu-latest
+    runs-on: ubuntu-latest
     steps:
 
       - name: get-repo-code
@@ -15,25 +15,29 @@ jobs:
         run: test -f index.html
 
   Validate_js:
-    runs-on: Ubuntu-latest
+    runs-on: ubuntu-latest
 
     steps:
+
+      - name: get-repo-code
+        uses: actions/checkout@v4
 
       - name: validate js file
         run: test -f script.js
 
-      - name: validate js code
-        run: node --check script.js
+
 
   Validate_code:
 
     needs: [Validate_Html, Validate_js]
-    runs-on: Ubuntu-latest
+    runs-on: ubuntu-latest
 
     steps:
+      - name: get-repo-code
+        uses: actions/checkout@v4
 
       - name: validate html code
-        run: npx htmlhint index.html
+        run: npx --yes htmlhint index.html
 
       - name:  validate js code
         run: node --check script.js
