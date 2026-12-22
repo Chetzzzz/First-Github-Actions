@@ -3,7 +3,7 @@ name: Second-Workflow
 on:
   workflow_run:
     workflows:
-      - [First-Workflow]
+      - First-Workflow
     types:
       - completed
 
